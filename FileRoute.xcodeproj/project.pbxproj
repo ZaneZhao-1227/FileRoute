@@ -1,0 +1,331 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002 /* Assets.xcassets */; };
+		000000000000000000000066 /* AppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000065 /* AppController.swift */; };
+		000000000000000000000068 /* FileRouteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000067 /* FileRouteApp.swift */; };
+		00000000000000000000006B /* DragMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* DragMonitor.swift */; };
+		00000000000000000000006D /* DropZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* DropZone.swift */; };
+		000000000000000000000070 /* FolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006F /* FolderAccess.swift */; };
+		000000000000000000000072 /* FolderStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000071 /* FolderStorage.swift */; };
+		000000000000000000000074 /* FolderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000073 /* FolderStore.swift */; };
+		000000000000000000000076 /* ScopedAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000075 /* ScopedAccess.swift */; };
+		000000000000000000000079 /* FolderItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000078 /* FolderItem.swift */; };
+		00000000000000000000007B /* RouteError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007A /* RouteError.swift */; };
+		00000000000000000000007D /* RouteMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007C /* RouteMode.swift */; };
+		00000000000000000000007F /* TransferJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007E /* TransferJob.swift */; };
+		000000000000000000000082 /* FileSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000081 /* FileSnapshot.swift */; };
+		000000000000000000000084 /* FileTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000083 /* FileTransfer.swift */; };
+		000000000000000000000086 /* TransferService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000085 /* TransferService.swift */; };
+		000000000000000000000088 /* UndoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000087 /* UndoService.swift */; };
+		00000000000000000000008B /* Dialogs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000008A /* Dialogs.swift */; };
+		00000000000000000000008D /* FileRouteMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000008C /* FileRouteMenu.swift */; };
+		00000000000000000000008F /* TargetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000008E /* TargetCard.swift */; };
+		000000000000000000000091 /* ToastPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000090 /* ToastPresenter.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000003 /* FileRoute.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FileRoute.entitlements; sourceTree = "<group>"; };
+		000000000000000000000004 /* FileRoute.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = FileRoute.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000065 /* AppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppController.swift; sourceTree = "<group>"; };
+		000000000000000000000067 /* FileRouteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileRouteApp.swift; sourceTree = "<group>"; };
+		00000000000000000000006A /* DragMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragMonitor.swift; sourceTree = "<group>"; };
+		00000000000000000000006C /* DropZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropZone.swift; sourceTree = "<group>"; };
+		00000000000000000000006F /* FolderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderAccess.swift; sourceTree = "<group>"; };
+		000000000000000000000071 /* FolderStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderStorage.swift; sourceTree = "<group>"; };
+		000000000000000000000073 /* FolderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderStore.swift; sourceTree = "<group>"; };
+		000000000000000000000075 /* ScopedAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopedAccess.swift; sourceTree = "<group>"; };
+		000000000000000000000078 /* FolderItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderItem.swift; sourceTree = "<group>"; };
+		00000000000000000000007A /* RouteError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteError.swift; sourceTree = "<group>"; };
+		00000000000000000000007C /* RouteMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMode.swift; sourceTree = "<group>"; };
+		00000000000000000000007E /* TransferJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferJob.swift; sourceTree = "<group>"; };
+		000000000000000000000081 /* FileSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSnapshot.swift; sourceTree = "<group>"; };
+		000000000000000000000083 /* FileTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTransfer.swift; sourceTree = "<group>"; };
+		000000000000000000000085 /* TransferService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferService.swift; sourceTree = "<group>"; };
+		000000000000000000000087 /* UndoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoService.swift; sourceTree = "<group>"; };
+		00000000000000000000008A /* Dialogs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dialogs.swift; sourceTree = "<group>"; };
+		00000000000000000000008C /* FileRouteMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileRouteMenu.swift; sourceTree = "<group>"; };
+		00000000000000000000008E /* TargetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetCard.swift; sourceTree = "<group>"; };
+		000000000000000000000090 /* ToastPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastPresenter.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00000000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000004 /* FileRoute.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000093 /* Sources */,
+				000000000000000000000002 /* Assets.xcassets */,
+				000000000000000000000003 /* FileRoute.entitlements */,
+				000000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000069 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000065 /* AppController.swift */,
+				000000000000000000000067 /* FileRouteApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		00000000000000000000006E /* Drag */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000006A /* DragMonitor.swift */,
+				00000000000000000000006C /* DropZone.swift */,
+			);
+			path = Drag;
+			sourceTree = "<group>";
+		};
+		000000000000000000000077 /* Folders */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000006F /* FolderAccess.swift */,
+				000000000000000000000071 /* FolderStorage.swift */,
+				000000000000000000000073 /* FolderStore.swift */,
+				000000000000000000000075 /* ScopedAccess.swift */,
+			);
+			path = Folders;
+			sourceTree = "<group>";
+		};
+		000000000000000000000080 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000078 /* FolderItem.swift */,
+				00000000000000000000007A /* RouteError.swift */,
+				00000000000000000000007C /* RouteMode.swift */,
+				00000000000000000000007E /* TransferJob.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		000000000000000000000089 /* Transfers */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000081 /* FileSnapshot.swift */,
+				000000000000000000000083 /* FileTransfer.swift */,
+				000000000000000000000085 /* TransferService.swift */,
+				000000000000000000000087 /* UndoService.swift */,
+			);
+			path = Transfers;
+			sourceTree = "<group>";
+		};
+		000000000000000000000092 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000008A /* Dialogs.swift */,
+				00000000000000000000008C /* FileRouteMenu.swift */,
+				00000000000000000000008E /* TargetCard.swift */,
+				000000000000000000000090 /* ToastPresenter.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		000000000000000000000093 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000069 /* App */,
+				00000000000000000000006E /* Drag */,
+				000000000000000000000077 /* Folders */,
+				000000000000000000000080 /* Models */,
+				000000000000000000000089 /* Transfers */,
+				000000000000000000000092 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00000000000000000000000F /* FileRoute */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000019 /* Build configuration list for PBXNativeTarget "FileRoute" */;
+			buildPhases = (
+				00000000000000000000000A /* Sources */,
+				00000000000000000000000B /* Resources */,
+				00000000000000000000000C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FileRoute;
+			productName = FileRoute;
+			productReference = 000000000000000000000004 /* FileRoute.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000010 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+			};
+			buildConfigurationList = 000000000000000000000016 /* Build configuration list for PBXProject "FileRoute" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000006;
+			productRefGroup = 000000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00000000000000000000000F /* FileRoute */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000008 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000066 /* AppController.swift in Sources */,
+				000000000000000000000068 /* FileRouteApp.swift in Sources */,
+				00000000000000000000006B /* DragMonitor.swift in Sources */,
+				00000000000000000000006D /* DropZone.swift in Sources */,
+				000000000000000000000070 /* FolderAccess.swift in Sources */,
+				000000000000000000000072 /* FolderStorage.swift in Sources */,
+				000000000000000000000074 /* FolderStore.swift in Sources */,
+				000000000000000000000076 /* ScopedAccess.swift in Sources */,
+				000000000000000000000079 /* FolderItem.swift in Sources */,
+				00000000000000000000007B /* RouteError.swift in Sources */,
+				00000000000000000000007D /* RouteMode.swift in Sources */,
+				00000000000000000000007F /* TransferJob.swift in Sources */,
+				000000000000000000000082 /* FileSnapshot.swift in Sources */,
+				000000000000000000000084 /* FileTransfer.swift in Sources */,
+				000000000000000000000086 /* TransferService.swift in Sources */,
+				000000000000000000000088 /* UndoService.swift in Sources */,
+				00000000000000000000008B /* Dialogs.swift in Sources */,
+				00000000000000000000008D /* FileRouteMenu.swift in Sources */,
+				00000000000000000000008F /* TargetCard.swift in Sources */,
+				000000000000000000000091 /* ToastPresenter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		000000000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = FileRoute.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = Zane.FileRoute;
+				PRODUCT_NAME = FileRoute;
+			};
+			name = Debug;
+		};
+		000000000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = FileRoute.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = Zane.FileRoute;
+				PRODUCT_NAME = FileRoute;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000016 /* Build configuration list for PBXProject "FileRoute" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000014 /* Debug */,
+				000000000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000019 /* Build configuration list for PBXNativeTarget "FileRoute" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000017 /* Debug */,
+				000000000000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000010 /* Project object */;
+}
