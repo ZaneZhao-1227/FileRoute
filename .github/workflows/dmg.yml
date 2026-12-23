@@ -1,0 +1,57 @@
+name: FileRoute DMG
+on:
+  push:
+    branches: ['build/dmg-0.1-fdace5dd']
+    paths: ['.github/workflows/dmg.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build universal app and verify disk image
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/output"
+          set -euo pipefail
+          work=$(mktemp -d)
+          mount="$work/mounted"
+          cleanup() {
+            if [ -d "$mount/FileRoute.app" ]; then hdiutil detach "$mount" -quiet || return; fi
+            rm -rf "$work"
+          }
+          trap cleanup EXIT
+          xcodebuild -version
+          xcodebuild -project FileRoute.xcodeproj -target FileRoute -configuration Release -sdk macosx \
+            "ARCHS=arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES \
+            "CONFIGURATION_BUILD_DIR=$work/products" "SYMROOT=$work/build" "OBJROOT=$work/intermediates" build
+          app="$work/products/FileRoute.app"
+          test -x "$app/Contents/MacOS/FileRoute"
+          codesign --verify --strict --deep --verbose=2 "$app"
+          lipo "$app/Contents/MacOS/FileRoute" -verify_arch arm64 x86_64
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
+          [[ "$version" =~ ^[0-9]+([.][0-9]+)*$ ]]
+          name="FileRoute-$version-universal.dmg"
+          mkdir "$work/stage" "$mount"
+          ditto "$app" "$work/stage/FileRoute.app"
+          ln -s /Applications "$work/stage/Applications"
+          hdiutil create -volname FileRoute -srcfolder "$work/stage" -fs HFS+ -format UDZO "$work/$name"
+          hdiutil verify "$work/$name"
+          hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$work/$name"
+          codesign --verify --deep --strict "$mount/FileRoute.app"
+          test "$(readlink "$mount/Applications")" = /Applications
+          hdiutil detach "$mount"
+          mkdir -p "$out"
+          cp "$work/$name" "$out/$name"
+          (cd "$out" && shasum -a 256 "$name" | tee "$name.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FileRoute-macOS
+          path: ${{ runner.temp }}/output/
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
