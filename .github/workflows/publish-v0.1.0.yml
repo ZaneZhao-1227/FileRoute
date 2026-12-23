@@ -1,0 +1,54 @@
+name: Publish FileRoute v0.1.0
+on:
+  push:
+    branches: ['build/dmg-0.1-fdace5dd']
+    paths: ['.github/workflows/publish-v0.1.0.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get verified macOS build
+        uses: actions/download-artifact@v4
+        with:
+          name: FileRoute-macOS
+          github-token: ${{ github.token }}
+          run-id: 51293626325
+          path: dist
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ZaneZhao-1227/FileRoute
+          TARGET: 58f3dd0d26fdc502e998025d2100ec534e5bdbcb
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          file=FileRoute-0.1-universal.dmg
+          echo "b37cf72556560d6dc71c145941ae4f5da19acb1fa8f103050ac3bdc3fdb5c632  $file" | sha256sum --check
+          sha256sum "$file" > "$file.sha256"
+          test "$(gh api "repos/$GH_REPO/commits/$TARGET" --jq '.parents[0].sha')" = 'fdace5dd9569b73f3e5ed1e37628faa7e2a5633a'
+          test "$(gh api "repos/$GH_REPO/commits/$TARGET" --jq '[.files[].filename] | join(",")')" = LICENSE
+          cat > notes.md <<'NOTES'
+          ## FileRoute v0.1.0
+
+          按住 ⌘ 在 Finder 拖动文件，放到目标卡片即可归档。支持自定义目录、批量处理、重名保护、失败重试和撤销最近一次移动。
+
+          **安装** · 下载 FileRoute-0.1-universal.dmg，打开后将 FileRoute 拖入 Applications。启动后在菜单栏添加文件夹。首次默认移动，请先用临时文件试用。移出 iCloud 云盘会影响其他设备。
+
+          **兼容性** · macOS 13 及以上，Apple 芯片和 Intel 通用版。应用内版本 0.1。采用临时签名，未经 Apple 公证，macOS 可能阻止启动。可从源码构建。暂不支持跨卷移动。
+
+          ## English
+
+          Hold Command and drag in Finder to move or copy items into saved folders. Includes batch processing, conflict protection, retry and undo.
+
+          Open the DMG and drag FileRoute to Applications. Add a destination from the menu bar. Move is the default. Try a disposable file first. Moving files out of iCloud Drive affects other devices.
+
+          macOS 13+ · Apple silicon and Intel · App version 0.1. Ad hoc signed and not notarized. macOS may block launch. Building from source is an alternative. Moves are limited to one volume.
+          NOTES
+          gh release create v0.1.0 "$file" "$file.sha256" --target "$TARGET" --title 'FileRoute v0.1.0' --notes-file notes.md
+          gh release view v0.1.0 --json url,isDraft,isPrerelease,assets --jq '{url,isDraft,isPrerelease,assets:[.assets[].name]}'
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/v0.1.0" --jq '.object.sha')" = "$TARGET"
