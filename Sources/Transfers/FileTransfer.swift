@@ -72,7 +72,7 @@ enum FileTransfer {
         }
         let fm = FileManager.default
         if let reason = try check(source, moving: moving) { return .skipped(reason) }
-        let isFolder = try source.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true
+        let isFolder = expected.folder
         if isFolder {
             let from = source.resolvingSymlinksInPath().standardizedFileURL
             let to = directory.resolvingSymlinksInPath().standardizedFileURL

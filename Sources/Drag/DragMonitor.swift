@@ -68,7 +68,8 @@ final class DragMonitor {
 
     private func show(at point: NSPoint, mode: RouteMode) {
         guard let area = NSScreen.screens.first(where: { $0.frame.contains(point) })?.visibleFrame else { return }
-        let height = min(CGFloat(store.folders.count) * 72 + 8, area.height - 16)
+        let total = CGFloat(store.folders.count) * 72 + 8
+        let height = min(total, area.height - 16)
         let x = point.x - 350 >= area.minX ? point.x - 350 : point.x + 24
         let rect = NSRect(x: max(area.minX, min(x, area.maxX - 326)),
                           y: max(area.minY + 8, min(point.y - height / 2, area.maxY - height - 8)),
@@ -85,7 +86,6 @@ final class DragMonitor {
         scroll.drawsBackground = false
         scroll.hasVerticalScroller = true
         scroll.scrollerStyle = .overlay
-        let total = CGFloat(store.folders.count) * 72 + 8
         let list = NSView(frame: NSRect(x: 0, y: 0, width: 326, height: total))
         for (index, item) in store.folders.enumerated() {
             let zone = DropZone(item: item, mode: mode)
@@ -103,6 +103,5 @@ final class DragMonitor {
         window.contentView = scroll
         panel = window
         window.orderFrontRegardless()
-        print("[FileRoute] 面板已显示 · " + mode.rawValue)
     }
 }

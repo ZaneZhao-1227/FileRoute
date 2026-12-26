@@ -21,49 +21,23 @@ final class DropZone: NSView {
 
     required init?(coder: NSCoder) { nil }
 
-    private var lastMessage = ""
-
-    private func trace(_ text: String) {
-        guard lastMessage != text else { return }
-        lastMessage = text
-        print("[FileRoute] " + text)
-    }
-
     override func hitTest(_ point: NSPoint) -> NSView? {
         super.hitTest(point) == nil ? nil : self
     }
 
     private func operation(for sender: NSDraggingInfo) -> NSDragOperation {
-        guard item.status == .available else {
-            trace("目录不可用 · " + item.status.rawValue)
-            return []
-        }
-        guard NSEvent.modifierFlags.contains(.command) else {
-            trace("未检测到 Command")
-            return []
-        }
+        guard item.status == .available, NSEvent.modifierFlags.contains(.command) else { return [] }
         let board = sender.draggingPasteboard
         guard board.types?.contains(.fileURL) == true, board.pasteboardItems?.isEmpty == false else {
-            trace("需要文件 URL")
             return []
         }
         let point = convert(sender.draggingLocation, from: nil)
         guard NSBezierPath(roundedRect: bounds, xRadius: 18, yRadius: 18).contains(point) else {
-            trace("指针在卡片外")
             return []
         }
         let mask = sender.draggingSourceOperationMask
-        let description = "mask=" + String(mask.rawValue) + " · " + mode.rawValue
-        if mask.contains(.generic) {
-            trace("允许通用拖放 · " + description)
-            return .generic
-        }
-        if mask.contains(mode.operation) {
-            trace("允许拖放 · " + description)
-            return mode.operation
-        }
-        trace("来源未提供兼容操作 · " + description)
-        return []
+        if mask.contains(.generic) { return .generic }
+        return mask.contains(mode.operation) ? mode.operation : []
     }
 
     private func highlight(_ on: Bool) {
@@ -73,8 +47,7 @@ final class DropZone: NSView {
     }
 
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
-        trace("进入卡片")
-        return draggingUpdated(sender)
+        draggingUpdated(sender)
     }
 
     override func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation {
@@ -96,11 +69,8 @@ final class DropZone: NSView {
               ) as? [URL], !urls.isEmpty,
               urls.count == sender.draggingPasteboard.pasteboardItems?.count,
               urls.allSatisfy({ $0.isFileURL }) else {
-            trace("投放失败 · 无法读取文件 URL")
             return false
         }
-        let accepted = accept?(urls, item, mode) ?? false
-        trace(accepted ? "已接收投放" : "投放未被接收")
-        return accepted
+        return accept?(urls, item, mode) ?? false
     }
 }

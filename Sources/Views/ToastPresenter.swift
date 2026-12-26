@@ -15,7 +15,6 @@ final class ToastPresenter: NSObject {
     }
 
     @objc private func clickUndo(_ sender: NSButton) {
-        print("[FileRoute] 已按下撤销")
         guard let window = sender.window, window === toast, window.isVisible else { return }
         sender.isEnabled = false
         onUndo?()
