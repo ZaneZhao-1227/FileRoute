@@ -26,12 +26,8 @@ final class UndoService {
     }
 
     func grantRestoreAccess() {
-        Dialogs.activate()
-        let picker = NSOpenPanel()
+        let picker = Dialogs.folderPicker()
         picker.directoryURL = FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first
-        picker.canChooseDirectories = true
-        picker.canChooseFiles = false
-        picker.allowsMultipleSelection = false
         picker.message = "选择桌面或其他原文件夹，供 FileRoute 直接撤销移动。"
         picker.prompt = "允许恢复"
         guard picker.runModal() == .OK, let folder = picker.url else { return }

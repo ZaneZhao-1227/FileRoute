@@ -12,12 +12,12 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     private let retryAccess = ScopedAccess()
     private lazy var history = UndoService(store: store, toast: toast)
     private lazy var drag = DragMonitor(store: store, controller: self)
-    private var failures: [TransferJob] = []
+    @Published private var failures: [TransferJob] = []
     private var failedTarget: FolderItem?
     private var retryExtendsUndo = false
     private var failedMode = RouteMode.move
     @Published private(set) var details = ""
-    @Published private(set) var retryCount = 0
+    var retryCount: Int { failures.count }
     @Published private(set) var undoCount = 0
     @Published private(set) var progress = ""
     @Published private(set) var login = SMAppService.mainApp.status == .enabled
@@ -98,22 +98,19 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
             undoCount = history.entries.count
         }
         retryExtendsUndo = action == .move && (completed > 0 || (retrying && retryExtendsUndo))
-        retryAccess.replace(with: failed.map { $0.source })
+        retryAccess.replace(with: failed.map(\.source))
         failures = failed
         failedTarget = failed.isEmpty ? nil : target
         failedMode = action
-        retryCount = failed.count
         progress = ""
         let summary = "已\(action.rawValue) \(completed) 项 · 跳过 \(skipped) · 失败 \(failed.count)"
         details = ([summary] + lines).joined(separator: "\n\n")
         if failed.isEmpty && skipped == 0 && (action == .copy || receipts.count == completed) {
             toast.show("已\(action.rawValue) \(completed) 项到「\(target.displayName)」", canUndo: action == .move)
+        } else if !receipts.isEmpty {
+            toast.show("部分已移动，点菜单查看结果", canUndo: true, warning: true)
         } else {
-            if action == .move && !receipts.isEmpty {
-                toast.show("部分已移动，点菜单查看结果", canUndo: true, warning: true)
-            } else {
-                Dialogs.report(details)
-            }
+            Dialogs.report(details)
         }
     }
 
@@ -138,18 +135,16 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     func undo() {
         guard !busy, !history.entries.isEmpty else { return }
         busy = true
-        toast.hide()
-        print("[FileRoute] 开始恢复", history.entries.count)
         toast.show("正在移回原位置…", canUndo: false)
         Task { @MainActor in
             defer { busy = false; progress = "" }
-            var errors: [String] = []
+            var firstError: String?
             var remaining: [UndoEntry] = []
             var lines: [String] = []
             for (index, entry) in history.entries.reversed().enumerated() {
                 progress = "撤销中 \(index + 1)/\(history.entries.count)"
                 if let reason = await history.restore(entry) {
-                    errors.append(reason)
+                    if firstError == nil { firstError = reason }
                     remaining.append(entry)
                     lines.append("未撤销 · " + entry.output.lastPathComponent + " · " + reason)
                 } else {
@@ -159,8 +154,7 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
             history.replace(with: Array(remaining.reversed()))
             undoCount = history.entries.count
             details = lines.joined(separator: "\n\n")
-            print("[FileRoute] 恢复完成，未恢复", remaining.count)
-            if let reason = errors.first {
+            if let reason = firstError {
                 toast.show(reason, canUndo: false, warning: true)
             } else {
                 toast.show("已移回原位置", canUndo: false)

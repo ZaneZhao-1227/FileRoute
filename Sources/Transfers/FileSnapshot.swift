@@ -3,7 +3,7 @@ import Foundation
 
 struct FileStamp: Equatable, Sendable {
     let identity: String
-    let metadata: String
+    let changeTime: String
     let version: String
     let folder: Bool
 
@@ -22,11 +22,11 @@ struct FileStamp: Equatable, Sendable {
         let changed = data.st_ctimespec
         identity = "\(data.st_dev):\(data.st_ino):\(birth.tv_sec):\(birth.tv_nsec)"
         version = "\(data.st_size):\(edited.tv_sec):\(edited.tv_nsec)"
-        metadata = "\(data.st_size):\(edited.tv_sec):\(edited.tv_nsec):\(changed.tv_sec):\(changed.tv_nsec)"
+        changeTime = "\(changed.tv_sec):\(changed.tv_nsec)"
     }
 }
 
-struct FileSnapshot: Sendable, Equatable {
+struct FileSnapshot: Sendable {
     let root: FileStamp
     let entries: [String: FileStamp]
 

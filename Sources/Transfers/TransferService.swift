@@ -8,15 +8,13 @@ enum TransferService {
         defer { if active { directory.stopAccessingSecurityScopedResource() } }
         let destination = try? directory.resourceValues(forKeys: [.isUbiquitousItemKey])
         if destination?.isUbiquitousItem == true { return true }
-        let count = sources.filter { url in
+        let count = sources.lazy.filter { url in
             let info = try? url.resourceValues(forKeys: [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey])
             return info?.isUbiquitousItem == true || info?.ubiquitousItemDownloadingStatus != nil
         }.count
         guard count > 0 else { return true }
-        Dialogs.activate()
-        let dialog = NSAlert()
-        dialog.messageText = "确认移动这批项目？"
-        dialog.informativeText = "其中有 \(count) 个 iCloud 项目。移出 iCloud 云盘后，其他设备的云盘也会移除这些项目。原位置不会保留副本。\n\n目标：\(directory.path)"
+        let dialog = Dialogs.alert("确认移动这批项目？",
+            "其中有 \(count) 个 iCloud 项目。移出 iCloud 云盘后，其他设备的云盘也会移除这些项目。原位置不会保留副本。\n\n目标：\(directory.path)")
         dialog.addButton(withTitle: "取消").keyEquivalent = "\u{1b}"
         dialog.addButton(withTitle: "继续移动")
         return dialog.runModal() == .alertSecondButtonReturn
@@ -41,19 +39,15 @@ enum TransferService {
         while true {
             do {
                 let keep = retry
-                let result = try await Task.detached(priority: .userInitiated) {
+                return try await Task.detached(priority: .userInitiated) {
                     try FileTransfer.run(source: source, directory: directory, moving: moving, keepBoth: keep, expected: stamp, parentID: parentID)
                 }.value
-                print("[FileRoute] 文件操作已返回")
-                return result
             } catch {
                 let failure = error as NSError
                 if !retry && failure.domain == NSCocoaErrorDomain &&
                     failure.code == CocoaError.Code.fileWriteFileExists.rawValue {
-                    Dialogs.activate()
-                    let dialog = NSAlert()
-                    dialog.messageText = "目标中已有同名文件"
-                    dialog.informativeText = source.lastPathComponent + "\n保留两份会为新文件添加编号。"
+                    let dialog = Dialogs.alert("目标中已有同名文件",
+                        source.lastPathComponent + "\n保留两份会为新文件添加编号。")
                     dialog.addButton(withTitle: "取消")
                     dialog.addButton(withTitle: "保留两份")
                     guard dialog.runModal() == .alertSecondButtonReturn else { return .skipped("已取消同名操作。") }

@@ -45,40 +45,15 @@ final class FolderStore: ObservableObject {
             try FolderStorage.save(items.map(\.record))
             folders = items
         } catch {
-            message("无法保存更改", error.localizedDescription)
+            Dialogs.message("无法保存更改", error.localizedDescription)
         }
-    }
-
-    private func alert(_ title: String, _ detail: String) -> NSAlert {
-        Dialogs.activate()
-        let dialog = NSAlert()
-        dialog.messageText = title
-        dialog.informativeText = detail
-        return dialog
-    }
-
-    private func message(_ title: String, _ detail: String) {
-        let dialog = alert(title, detail)
-        dialog.addButton(withTitle: "好")
-        dialog.runModal()
-    }
-
-    private func confirm(_ title: String, _ detail: String, _ action: String) -> Bool {
-        let dialog = alert(title, detail)
-        dialog.addButton(withTitle: action)
-        dialog.addButton(withTitle: "取消").keyEquivalent = "\u{1b}"
-        return dialog.runModal() == .alertFirstButtonReturn
     }
 
     func chooseFolder(replacing id: UUID? = nil) {
         guard loadError == nil else { return }
-        let panel = NSOpenPanel()
+        let panel = Dialogs.folderPicker()
         panel.title = id == nil ? "添加归档位置" : "重新授权归档位置"
         panel.prompt = id == nil ? "添加" : "选择"
-        panel.canChooseFiles = false
-        panel.canChooseDirectories = true
-        panel.allowsMultipleSelection = false
-        Dialogs.activate()
         guard panel.runModal() == .OK, let url = panel.url else { return }
         defer { url.stopAccessingSecurityScopedResource() }
 
@@ -93,7 +68,7 @@ final class FolderStore: ObservableObject {
             if let existing = next.first(where: {
                 $0.id != id && FolderAccess.matches($0, candidate)
             }) {
-                message("该文件夹已添加", "已有归档位置「\(existing.displayName)」。")
+                Dialogs.message("该文件夹已添加", "已有归档位置「\(existing.displayName)」。")
                 return
             }
 
@@ -101,7 +76,7 @@ final class FolderStore: ObservableObject {
                 $0.id != id && $0.url == nil &&
                 $0.record.lastKnownPath == candidate.record.lastKnownPath
             }) {
-                message("可能已有相同位置", "请从对应的失效记录中选择「重新授权…」。")
+                Dialogs.message("可能已有相同位置", "请从对应的失效记录中选择「重新授权…」。")
                 return
             }
 
@@ -110,17 +85,17 @@ final class FolderStore: ObservableObject {
                 let old = next[index]
                 let oldPath = old.record.lastKnownPath ?? "原路径未知"
                 let detail = "归档位置：\(old.displayName)\n原位置：\(oldPath)\n新位置：\(url.path)\n更新后将使用新选择的目录。"
-                guard confirm("确认更新归档位置？", detail, "更新授权") else { return }
+                guard Dialogs.confirm("确认更新归档位置？", detail, "更新授权") else { return }
                 next[index] = replacement(old, using: candidate)
             } else {
                 if next.contains(where: { $0.url == nil && $0.record.lastKnownPath == nil }) {
-                    guard confirm("有旧位置无法核对", "请确认没有重复。若要恢复旧记录，请取消并使用「重新授权…」。", "仍然添加") else { return }
+                    guard Dialogs.confirm("有旧位置无法核对", "请确认没有重复。若要恢复旧记录，请取消并使用「重新授权…」。", "仍然添加") else { return }
                 }
                 next.append(candidate)
             }
             commit(next)
         } catch {
-            message("无法添加或更新目录", error.localizedDescription)
+            Dialogs.message("无法添加或更新目录", error.localizedDescription)
         }
     }
 
@@ -136,7 +111,7 @@ final class FolderStore: ObservableObject {
 
     func rename(_ item: FolderItem) {
         let path = item.record.lastKnownPath ?? "原路径未知"
-        let dialog = alert("编辑显示名称", "\(path)\n留空可恢复原文件夹名称。")
+        let dialog = Dialogs.alert("编辑显示名称", "\(path)\n留空可恢复原文件夹名称。")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
         field.placeholderString = item.record.lastKnownName
         field.stringValue = item.record.customName ?? ""
@@ -168,7 +143,7 @@ final class FolderStore: ObservableObject {
         reload()
         guard loadError == nil else { return }
         guard let item = folders.first(where: { $0.id == id }), let url = item.url else {
-            message("位置不可用", "请连接磁盘，或从菜单中重新授权。")
+            Dialogs.message("位置不可用", "请连接磁盘，或从菜单中重新授权。")
             return
         }
         do {
@@ -176,7 +151,7 @@ final class FolderStore: ObservableObject {
                 guard NSWorkspace.shared.open(url) else { throw RouteError.cannotOpen }
             }
         } catch {
-            message("打开失败", error.localizedDescription)
+            Dialogs.message("打开失败", error.localizedDescription)
         }
     }
 }
