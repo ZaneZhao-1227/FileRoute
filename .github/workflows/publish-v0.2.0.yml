@@ -1,0 +1,49 @@
+name: Publish FileRoute v0.2.0
+on:
+  push:
+    branches: ['build/dmg-0.2.0']
+    paths: ['.github/workflows/publish-v0.2.0.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: FileRoute-macOS
+          github-token: ${{ github.token }}
+          run-id: 53150899877
+          path: dist
+      - name: Verify and publish Crystal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ZaneZhao-1227/FileRoute
+          TARGET: 35bb9019a059e548207d20492cbccc2e27928ef9
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          file=FileRoute-0.2.0-universal.dmg
+          echo "c3065eb0d1c926977ad29525397ef8d9147b40133f3afa57b8bca08721e6c981  $file" | sha256sum --check
+          sha256sum --check "$file.sha256"
+          test "$(gh api "repos/$GH_REPO/actions/runs/53150899877" --jq '.head_sha + ":" + .conclusion')" = '3e6db12a4a1094d56f037e415c27c164c59c6e5b:success'
+          test "$(gh api "repos/$GH_REPO/commits/3e6db12a4a1094d56f037e415c27c164c59c6e5b" --jq '.parents[0].sha')" = '48cb4f444b83b1b261980221ec94ebe2c30cdcd1'
+          test "$(gh api "repos/$GH_REPO/commits/$TARGET" --jq '.commit.tree.sha')" = "$(gh api "repos/$GH_REPO/commits/48cb4f444b83b1b261980221ec94ebe2c30cdcd1" --jq '.commit.tree.sha')"
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq '.sha')" = "$TARGET"
+          cat > notes.md <<'NOTES'
+          ## FileRoute 0.2.0 · Crystal
+          - 在 Finder 拖动文件时，松开 ⌘ 可收起面板，再按 ⌘ 可重新展开。Esc 取消本轮投放。
+          - 新增随指针移动的高亮和跨卡片过渡。macOS 26 使用透明玻璃卡片，较早系统使用透明轮廓，支持降低透明度及提高对比度。
+
+          下载 DMG，将 FileRoute 拖入“应用程序”。支持 macOS 13 及以上的 Apple 芯片与 Intel Mac。应用采用临时签名，未经 Apple 公证，系统可能阻止启动。首次默认移动，请先用临时文件试用。移出 iCloud 云盘会影响同步设备。
+
+          ## English
+          Reopen the panel with Command during a Finder drag, or press Esc to cancel. Cards now feature pointer highlights, smoother transitions, clear glass on macOS 26 and accessibility fallbacks.
+
+          Drag FileRoute into Applications. Universal for macOS 13+ (Apple silicon and Intel). Ad hoc signed, not notarized. macOS may block launch. Move is the default. Test with disposable files first. Moving items out of iCloud Drive affects synced devices.
+          NOTES
+          gh release create v0.2.0 "$file" "$file.sha256" --target "$TARGET" --title 'FileRoute v0.2.0 · Crystal' --notes-file notes.md
+          gh release view v0.2.0 --json url,isDraft,assets --jq '{url,isDraft,assets:[.assets[].name]}'
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/v0.2.0" --jq '.object.sha')" = "$TARGET"
