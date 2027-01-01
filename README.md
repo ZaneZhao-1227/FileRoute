@@ -16,6 +16,8 @@
 <a id="zh"></a>
 ## 简体中文
 
+**v0.2.0 Crystal** · 拖动中松开 ⌘ 可隐藏面板，再按即可重新展开。Esc 会取消本轮。macOS 26 使用透明玻璃卡片，较早系统使用透明轮廓。详见[验收清单](验收.md)。
+
 FileRoute 是一款 macOS 菜单栏工具。把「下载」里的讲义归到「微积分」，或把桌面截图放进「项目素材」，都可以在当前 Finder 窗口完成。
 
 > [!IMPORTANT]
@@ -55,6 +57,8 @@ open FileRoute.xcodeproj
 
 <a id="en"></a>
 ## English
+
+**v0.2.0 Crystal** · Release and press ⌘ again during a drag to hide and reopen the panel. Esc cancels the current drag in FileRoute. Cards use clear glass on macOS 26 and transparent outlines on earlier systems.
 
 FileRoute is a macOS menu bar app for filing items without opening a second Finder window. Save a course folder once, then drag a lecture PDF from Downloads straight to its card.
 
